@@ -1,6 +1,7 @@
+import React from 'react'
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { FaArrowLeft, FaArrowRight, FaCheck, FaPhoneAlt, FaWhatsapp, FaEnvelope, FaAward } from 'react-icons/fa'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FaArrowLeft, FaArrowRight, FaCheck, FaPhoneAlt, FaWhatsapp, FaEnvelope, FaAward, FaChevronDown, FaBuilding, FaIndustry } from 'react-icons/fa'
 import PageBanner from '../components/layout/PageBanner'
 import CtaBanner from '../components/sections/CtaBanner'
 import ServicesGrid from '../components/sections/ServicesGrid'
@@ -18,6 +19,37 @@ const benefits = [
   'Clear reports with prioritised recommendations',
   'Cost-effective solutions customised to your site',
 ]
+
+function FaqAccordion({ items }) {
+  const [open, setOpen] = React.useState(null)
+  return (
+    <div className="space-y-3">
+      {items.map((item, i) => (
+        <div key={i} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-100">
+          <button
+            onClick={() => setOpen(open === i ? null : i)}
+            className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-semibold text-ink-900 transition hover:text-brand-600"
+          >
+            <span>{item.q}</span>
+            <FaChevronDown className={`shrink-0 text-brand-500 transition-transform duration-300 ${open === i ? 'rotate-180' : ''}`} />
+          </button>
+          <AnimatePresence initial={false}>
+            {open === i && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="px-6 pb-5 text-sm leading-relaxed text-slate-600">{item.a}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 function Sidebar({ current }) {
   return (
@@ -127,16 +159,40 @@ export default function ServiceDetail() {
                     </span>
                     <div>
                       <h3 className="text-lg font-bold sm:text-xl">{item.title}</h3>
-                      <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                        {item.points.map((p) => (
-                          <li key={p} className="flex gap-2.5 text-sm text-slate-600">
-                            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/10 text-[9px] text-brand-500">
-                              <FaCheck />
-                            </span>
-                            {p}
-                          </li>
-                        ))}
-                      </ul>
+                      {item.description && (
+                        <p className="mt-2 text-sm text-slate-500">{item.description}</p>
+                      )}
+                      {item.subgroups ? (
+                        <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                          {item.subgroups.map((sg) => (
+                            <div key={sg.label}>
+                              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-500">{sg.label}</p>
+                              <ul className="space-y-1.5">
+                                {sg.points.map((p) => (
+                                  <li key={p} className="flex gap-2 text-sm text-slate-600">
+                                    <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-brand-500/10 text-[8px] text-brand-500"><FaCheck /></span>
+                                    {p}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                          {item.points?.map((p) => (
+                            <li key={p} className="flex gap-2.5 text-sm text-slate-600">
+                              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/10 text-[9px] text-brand-500">
+                                <FaCheck />
+                              </span>
+                              {p}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {item.note && (
+                        <p className="mt-4 text-xs italic text-slate-400 border-l-2 border-brand-200 pl-3">{item.note}</p>
+                      )}
                     </div>
                   </div>
                 </motion.article>
@@ -166,11 +222,63 @@ export default function ServiceDetail() {
               </>
             )}
 
+            {/* Legal & Technical Compliance Note */}
+            {service.legalNote && (
+              <Reveal className="mt-10 rounded-2xl border border-amber-100 bg-amber-50 p-6">
+                <p className="text-sm leading-relaxed text-amber-900">
+                  <span className="font-bold">Legal &amp; Technical Compliance: </span>{service.legalNote}
+                </p>
+              </Reveal>
+            )}
+
+            {/* Working Approach */}
+            {service.approach && (
+              <Reveal className="mt-14">
+                <h2 className="text-2xl font-bold sm:text-3xl">Our working approach</h2>
+                <ol className="mt-6 space-y-3">
+                  {service.approach.map((step, i) => (
+                    <li key={i} className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-slate-100">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-500 text-xs font-bold text-white">{String(i + 1).padStart(2, '0')}</span>
+                      <p className="text-sm leading-relaxed text-slate-700">{step}</p>
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+            )}
+
+            {/* What You Receive */}
+            {service.deliverables && (
+              <Reveal className="mt-14 rounded-3xl bg-slate-50 p-8 sm:p-10 ring-1 ring-slate-100">
+                <h2 className="text-2xl font-bold text-ink-900">What you receive</h2>
+                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                  {service.deliverables.map((d) => (
+                    <li key={d} className="flex gap-3 text-sm text-slate-700">
+                      <FaCheck className="mt-0.5 shrink-0 text-brand-500" /> {d}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+
+            {/* Industries We Serve */}
+            {service.industries && (
+              <Reveal className="mt-14">
+                <h2 className="text-2xl font-bold sm:text-3xl">Industries we serve</h2>
+                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  {service.industries.map((ind) => (
+                    <div key={ind} className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-100 text-sm font-medium text-ink-900">
+                      <FaIndustry className="shrink-0 text-brand-500" /> {ind}
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            )}
+
             {/* Why BuildSafe */}
             <Reveal className="mt-14 rounded-3xl bg-white p-8 sm:p-10 border border-slate-200 shadow-sm">
-              <h2 className="text-2xl font-bold text-ink-900">Why choose BuildSafe?</h2>
+              <h2 className="text-2xl font-bold text-ink-900">Why BuildSafe Enterprise?</h2>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-                {benefits.map((b) => (
+                {(service.whyUs ?? benefits).map((b) => (
                   <li key={b} className="flex gap-3 text-slate-600">
                     <FaCheck className="mt-1 shrink-0 text-brand-400" /> {b}
                   </li>
@@ -180,6 +288,16 @@ export default function ServiceDetail() {
                 Enquire about this service <FaArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
             </Reveal>
+
+            {/* FAQ */}
+            {service.faq && (
+              <Reveal className="mt-14">
+                <h2 className="text-2xl font-bold sm:text-3xl">Frequently asked questions</h2>
+                <div className="mt-6">
+                  <FaqAccordion items={service.faq} />
+                </div>
+              </Reveal>
+            )}
 
             {/* How we work */}
             <h2 className="mt-14 text-2xl font-bold sm:text-3xl">How we work</h2>

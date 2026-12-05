@@ -101,7 +101,6 @@ export const highlights = [
   { icon: FaAward, text: 'ISO 9001', label: '2015 certified quality management' },
   { icon: FaHandshake, value: 100, suffix: '%', label: 'Client satisfaction' },
   { icon: FaHeadset, value: 24, suffix: '/7', label: 'Emergency response' },
-  { icon: FaShieldAlt, value: 6, suffix: '', label: 'Specialised service lines' },
 ]
 
 export const expertise = [

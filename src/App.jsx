@@ -11,6 +11,7 @@ const Services = lazy(() => import('./pages/Services'))
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Faq = lazy(() => import('./pages/Faq'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 /** Routes for the whole site. The router itself is supplied by main.jsx (browser) or entry-server.jsx (build). */
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="gallery" element={<Gallery />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="faq" element={<Faq />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

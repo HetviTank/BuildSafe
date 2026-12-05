@@ -12,6 +12,7 @@ import SectionHeading from '../components/ui/SectionHeading'
 import FireArt from '../components/illustrations/FireArt'
 import extinguisherAudit from '../assets/images/gallery/extinguisher-audit.webp'
 import { about } from '../data/company'
+import { services } from '../data/services'
 
 export default function Home() {
   return (
@@ -78,7 +79,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="What We Do"
             title={<>Complete fire, safety &amp; <span className="text-brand-500">civil</span> solutions</>}
-            description="Six specialised service lines that help industries, warehouses and buildings meet fire safety and statutory requirements."
+            description={`${services.length} specialised service lines that help industries, warehouses and buildings meet fire safety and statutory requirements.`}
           />
           <div className="mt-14">
             <ServicesGrid />

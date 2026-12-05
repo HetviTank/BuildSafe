@@ -36,6 +36,12 @@ const pages = {
     description: `Call ${contact.phones[0]} or WhatsApp for fire NOC, safety audit, inspection and civil engineering enquiries. Office in Anjar, Kutch – 24/7 emergency response.`,
     crumb: 'Contact Us',
   },
+  '/faq': {
+    title: 'FAQ | Fire Safety, EHS & Industrial Safety Questions | BuildSafe',
+    description:
+      'Answers to common questions about fire safety engineering, Fire NOC, EHS consultancy, industrial safety training, ISO management systems and more — BuildSafe Enterprise, Kutch.',
+    crumb: 'FAQ',
+  },
 }
 
 const notFound = {
