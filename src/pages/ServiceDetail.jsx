@@ -53,7 +53,7 @@ function FaqAccordion({ items }) {
 
 function Sidebar({ current }) {
   return (
-    <aside className="space-y-6 lg:sticky lg:top-28">
+    <aside className="space-y-6">
       <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
         <h3 className="text-lg font-bold">All Services</h3>
         <ul className="mt-4 space-y-1.5">
@@ -76,6 +76,7 @@ function Sidebar({ current }) {
         </ul>
       </div>
 
+      <div className="space-y-6 lg:sticky lg:top-28">
       <div className="relative overflow-hidden rounded-3xl bg-white p-7 border border-slate-200 shadow-sm text-ink-900">
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-500/30 blur-2xl" />
         <h3 className="relative text-xl font-bold text-ink-900">Need help with this?</h3>
@@ -99,6 +100,7 @@ function Sidebar({ current }) {
           <FaAward />
         </span>
         <p className="text-sm font-semibold text-ink-900">ISO 9001:2015 certified quality management</p>
+      </div>
       </div>
     </aside>
   )
