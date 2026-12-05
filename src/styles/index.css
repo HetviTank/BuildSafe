@@ -46,7 +46,7 @@
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-white font-sans text-slate-700 antialiased;
+    @apply bg-white font-sans text-slate-700 antialiased overflow-x-hidden;
   }
   h1, h2, h3, h4 {
     @apply font-display text-ink-900 tracking-tight;

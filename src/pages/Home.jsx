@@ -22,7 +22,7 @@ export default function Home() {
 
       {/* About preview */}
       <section className="section overflow-hidden bg-white">
-        <div className="container-x grid items-center gap-16 lg:grid-cols-2">
+        <div className="container-x grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <Reveal direction="right" className="relative">
             <div className="absolute -left-6 -top-6 h-40 w-40 rounded-3xl bg-brand-500/10" />
             <div className="absolute -bottom-6 -right-6 h-40 w-40 rounded-full border-[14px] border-brand-500/10" />
@@ -32,7 +32,7 @@ export default function Home() {
             <div className="absolute -bottom-10 left-6 hidden w-56 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:block">
               <img src={extinguisherAudit} alt="Fire extinguisher compliance check" className="aspect-[5/3] w-full object-cover" loading="lazy" />
             </div>
-            <div className="absolute -top-5 right-6 rounded-2xl bg-white px-5 py-4 shadow-xl">
+            <div className="absolute -top-5 right-6 hidden rounded-2xl bg-white px-5 py-4 shadow-xl sm:block">
               <p className="font-display text-lg font-bold text-ink-900">ISO 9001:2015</p>
               <p className="text-xs text-slate-500">Certified Company</p>
             </div>

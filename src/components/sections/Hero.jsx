@@ -26,10 +26,10 @@ export default function Hero() {
       <div className="absolute inset-0 -z-20 bg-gradient-to-br from-white via-slate-50 to-slate-100" />
       <motion.div style={{ y: bgY }} className="grid-bg absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       <Embers className="-z-10" />
-      <div className="absolute -left-32 top-1/4 -z-10 h-96 w-96 rounded-full bg-brand-500/25 blur-[120px] sm:hidden" />
-      <div className="absolute -right-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-brand-500/15 blur-[120px] sm:hidden" />
+      <div className="absolute -left-32 top-1/4 -z-10 h-96 w-96 rounded-full bg-brand-500/25 blur-[120px] hidden sm:block" />
+      <div className="absolute -right-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-brand-500/15 blur-[120px] hidden sm:block" />
 
-      <motion.div style={{ opacity: fade }} className="container-x grid items-center gap-10 pb-12 pt-24 sm:pb-20 sm:pt-32 lg:grid-cols-12">
+      <motion.div style={{ opacity: fade }} className="container-x grid items-center gap-10 pb-20 pt-24 sm:pb-28 sm:pt-32 lg:grid-cols-12">
         <motion.div variants={container} initial="hidden" animate="show" className="lg:col-span-7">
           <motion.span
             variants={item}
@@ -58,7 +58,7 @@ export default function Hero() {
             <strong className="font-semibold text-ink-900">{company.name}</strong> is {company.summary.charAt(0).toLowerCase() + company.summary.slice(1)}
           </motion.p>
 
-          <motion.ul variants={item} className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+          <motion.ul variants={item} className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3">
             {points.map((p) => (
               <li key={p} className="flex items-center gap-2 text-sm font-medium text-slate-600">
                 <FaCheckCircle className="text-brand-500" /> {p}
@@ -66,7 +66,7 @@ export default function Hero() {
             ))}
           </motion.ul>
 
-          <motion.div variants={item} className="mt-10 flex flex-wrap gap-4">
+          <motion.div variants={item} className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
             <Link to="/contact" className="btn-primary group">
               Get a Free Consultation
               <FaArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -74,9 +74,9 @@ export default function Hero() {
             <Link to="/services" className="btn-ghost">Explore Services</Link>
           </motion.div>
 
-          <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-4">
+          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Follow us</span>
-            <span className="h-px w-8 bg-slate-600" />
+            <span className="h-px w-8 bg-slate-300" />
             <SocialIcons size="sm" tone="light" />
           </motion.div>
         </motion.div>
