@@ -15,9 +15,10 @@ export const services = [
   {
     slug: 'fire-safety',
     seo: {
-      title: 'Fire Safety Engineering & Fire NOC Services in Kutch | BuildSafe',
+      title: 'Fire Safety & Fire NOC Services in Kutch | BuildSafe',
       description:
-        'Fire protection system design, Fire NOC/FSC consultancy, firefighting equipment supply, fire safety audits, AMC and emergency preparedness for industries across Kutch, Gujarat.',
+        'Fire protection design, Fire NOC consultancy, fire modelling, firefighting equipment supply, fire alarm systems, fire doors and AMC services in Kutch, Gujarat.',
+      keywords: 'Fire NOC Consultant Kutch, Fire Protection System Design, Fire Hydrant System Design, Fire Safety Audit, Fire Modelling Services, Fire Alarm System Supplier, Fire Door Supplier, Fire Extinguisher Supplier, Fire Equipment AMC, Fire Safety Officer Coordination, Licensed Agency Coordination',
     },
     art: 'fire',
     icon: FaFireExtinguisher,

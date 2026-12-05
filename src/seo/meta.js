@@ -155,6 +155,7 @@ export function getPageMeta(pathname) {
     return {
       title: service.seo?.title ?? `${service.title} | ${SITE_NAME}`,
       description: service.seo?.description ?? service.summary,
+      keywords: service.seo?.keywords,
       path,
       jsonLd: graph(
         businessSchema(),

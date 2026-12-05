@@ -10,6 +10,7 @@ export function headTags(meta) {
   const image = absoluteUrl(OG_IMAGE)
   const tags = [
     { key: 'description', tag: 'meta', attrs: { name: 'description', content: meta.description } },
+    ...(meta.keywords ? [{ key: 'keywords', tag: 'meta', attrs: { name: 'keywords', content: meta.keywords } }] : []),
     { key: 'robots', tag: 'meta', attrs: { name: 'robots', content: meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' } },
     { key: 'og:type', tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
     { key: 'og:site_name', tag: 'meta', attrs: { property: 'og:site_name', content: SITE_NAME } },
