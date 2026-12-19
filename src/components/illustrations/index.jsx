@@ -4,6 +4,7 @@ import IsoArt from './IsoArt'
 import InspectionArt from './InspectionArt'
 import AuditArt from './AuditArt'
 import CivilArt from './CivilArt'
+import QualityArt from './QualityArt'
 
 /** Maps the `art` key used in data files to its illustration component. */
 const illustrations = {
@@ -13,6 +14,7 @@ const illustrations = {
   inspection: InspectionArt,
   audit: AuditArt,
   civil: CivilArt,
+  quality: QualityArt,
 }
 
 export function ServiceArt({ name, className }) {

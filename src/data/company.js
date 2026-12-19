@@ -109,7 +109,7 @@ export const expertise = [
   'Third Party Inspection',
   'Audit Services',
   'Fire & Safety Service',
-  'Civil Engineering Service',
+  'Engineering Drafting & Civil Engineering',
   'Fire NOC Support',
   'Environment Audits',
 ]

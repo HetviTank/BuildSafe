@@ -51,6 +51,87 @@ function FaqAccordion({ items }) {
   )
 }
 
+function CtaButtons({ ctas, className = '' }) {
+  return (
+    <div className={`flex flex-wrap gap-3 ${className}`}>
+      {ctas.map((cta) => {
+        const cls = cta.primary ? 'btn-primary group' : 'btn-outline group'
+        if (cta.kind === 'email') {
+          const href = `mailto:${contact.emails[0]}?subject=${encodeURIComponent(cta.subject ?? '')}`
+          return (
+            <a key={cta.label} href={href} className={cls}>
+              {cta.label} <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+            </a>
+          )
+        }
+        return (
+          <Link key={cta.label} to={cta.to} className={cls}>
+            {cta.label} <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
+
+function WorkPanels({ panels }) {
+  const [open, setOpen] = React.useState(0)
+  return (
+    <div className="space-y-3">
+      {panels.map((panel, i) => (
+        <div key={panel.title} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-100">
+          <button
+            onClick={() => setOpen(open === i ? null : i)}
+            aria-expanded={open === i}
+            className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-semibold text-ink-900 transition hover:text-brand-600"
+          >
+            <span>{panel.title}</span>
+            <FaChevronDown className={`shrink-0 text-brand-500 transition-transform duration-300 ${open === i ? 'rotate-180' : ''}`} />
+          </button>
+          <AnimatePresence initial={false}>
+            {open === i && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="space-y-4 px-6 pb-6 text-sm leading-relaxed text-slate-600">
+                  {panel.intro && <p>{panel.intro}</p>}
+                  {panel.points && (
+                    <ul className="space-y-2">
+                      {panel.points.map((p) => (
+                        <li key={p} className="flex gap-2.5">
+                          <FaCheck className="mt-1 shrink-0 text-[10px] text-brand-500" /> {p}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {panel.terms && (
+                    <dl className="divide-y divide-slate-100 rounded-xl ring-1 ring-slate-100">
+                      {panel.terms.map((t) => (
+                        <div key={t.term} className="grid gap-1 px-4 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                          <dt className="font-semibold text-ink-900">{t.term}</dt>
+                          <dd>{t.text}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {panel.paragraphs?.map((para) => <p key={para}>{para}</p>)}
+                  {panel.highlight && (
+                    <p className="rounded-xl border-l-4 border-brand-500 bg-brand-50 px-4 py-3 font-semibold text-ink-900">{panel.highlight}</p>
+                  )}
+                  {panel.outro && <p className="italic text-slate-500">{panel.outro}</p>}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function Sidebar({ current }) {
   return (
     <aside className="space-y-6">
@@ -141,6 +222,7 @@ export default function ServiceDetail() {
                 <service.icon /> Overview
               </span>
               <p className="mt-5 text-xl leading-relaxed text-ink-800">{service.intro}</p>
+              {service.ctas && <CtaButtons ctas={service.ctas} className="mt-7" />}
             </Reveal>
 
             <h2 className="mt-14 text-2xl font-bold sm:text-3xl">What we offer</h2>
@@ -195,6 +277,11 @@ export default function ServiceDetail() {
                       {item.note && (
                         <p className="mt-4 text-xs italic text-slate-400 border-l-2 border-brand-200 pl-3">{item.note}</p>
                       )}
+                      {item.link && (
+                        <Link to={item.link.to} className="group/link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">
+                          {item.link.label} <FaArrowRight className="text-xs transition-transform group-hover/link:translate-x-1" />
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </motion.article>
@@ -236,7 +323,7 @@ export default function ServiceDetail() {
             {/* Working Approach */}
             {service.approach && (
               <Reveal className="mt-14">
-                <h2 className="text-2xl font-bold sm:text-3xl">Our working approach</h2>
+                <h2 className="text-2xl font-bold sm:text-3xl">{service.approachTitle ?? 'Our working approach'}</h2>
                 <ol className="mt-6 space-y-3">
                   {service.approach.map((step, i) => (
                     <li key={i} className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-slate-100">
@@ -252,6 +339,7 @@ export default function ServiceDetail() {
             {service.deliverables && (
               <Reveal className="mt-14 rounded-3xl bg-slate-50 p-8 sm:p-10 ring-1 ring-slate-100">
                 <h2 className="text-2xl font-bold text-ink-900">What you receive</h2>
+                {service.deliverablesIntro && <p className="mt-3 text-sm text-slate-500">{service.deliverablesIntro}</p>}
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {service.deliverables.map((d) => (
                     <li key={d} className="flex gap-3 text-sm text-slate-700">
@@ -262,10 +350,20 @@ export default function ServiceDetail() {
               </Reveal>
             )}
 
+            {/* How We Work With You */}
+            {service.workPanels && (
+              <Reveal className="mt-14">
+                <h2 className="text-2xl font-bold sm:text-3xl">How we work with you</h2>
+                <div className="mt-6">
+                  <WorkPanels panels={service.workPanels} />
+                </div>
+              </Reveal>
+            )}
+
             {/* Industries We Serve */}
             {service.industries && (
               <Reveal className="mt-14">
-                <h2 className="text-2xl font-bold sm:text-3xl">Industries we serve</h2>
+                <h2 className="text-2xl font-bold sm:text-3xl">{service.industriesTitle ?? 'Industries we serve'}</h2>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   {service.industries.map((ind) => (
                     <div key={ind} className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-100 text-sm font-medium text-ink-900">
@@ -286,10 +384,24 @@ export default function ServiceDetail() {
                   </li>
                 ))}
               </ul>
-              <Link to={`/contact?service=${service.slug}`} className="btn-primary group mt-8">
-                Enquire about this service <FaArrowRight className="transition-transform group-hover:translate-x-1" />
-              </Link>
+              {!service.closing && (
+                <Link to={`/contact?service=${service.slug}`} className="btn-primary group mt-8">
+                  Enquire about this service <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+                </Link>
+              )}
             </Reveal>
+
+            {/* Closing call to action */}
+            {service.closing && (
+              <Reveal className="mt-14 rounded-3xl bg-brand-50 p-8 ring-1 ring-brand-100 sm:p-10">
+                <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">{service.closing.title}</h2>
+                <p className="mt-4 leading-relaxed text-slate-600">{service.closing.text}</p>
+                <CtaButtons ctas={service.closing.ctas} className="mt-7" />
+                {service.closing.tagline && (
+                  <p className="mt-7 text-sm font-semibold text-brand-600">{service.closing.tagline}</p>
+                )}
+              </Reveal>
+            )}
 
             {/* FAQ */}
             {service.faq && (
